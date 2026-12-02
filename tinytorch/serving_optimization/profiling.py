@@ -80,6 +80,22 @@ class Profiler:
 
         return total_params, trainable_params
 
+    def count_flops(self, model, input_shape: Tuple[int, ...]) -> int:
+        """
+        Count FLOPs (Floating Point Operations) for one forward pass.
+        """
+
+        model_name = model.__class__.__name__
+
+        if model_name == "Linear":
+            return self._count_linear_flops(model, input_shape)
+        elif model_name == "Conv2d":
+            return self._count_conv_flops(model, input_shape)
+        elif model_name == "Sequential" or hasattr(model, "layers"):
+            return self._count_sequential_flops(model, input_shape)
+        else:
+            return int(np.prod(input_shape))
+
     def count_layer_flops(
         self, layer: Any, input_shape: Tuple[int, ...], output_shape: Tuple[int, ...]
     ) -> int:
