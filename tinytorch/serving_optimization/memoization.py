@@ -13,7 +13,6 @@ _BYTES_PER_FLOAT32 = 4  # Standard float32 size in bytes
 _MB_TO_BYTES = 1024 * 1024  # Megabytes to bytes conversion
 
 
-# %% ../../notebook/memoization.ipynb #9d70bfe3-b44c-4f0e-860f-a6fc3dcf0f4d
 class KVCache:
     """
     Efficient key-value cache for autoregressive generation.
@@ -161,7 +160,6 @@ class KVCache:
         }
 
 
-# %% ../../notebook/memoization.ipynb #c8d3761e-2446-4745-9278-deb3595c2894
 def _cached_generation_step(x, attention, cache_obj, layer_idx):
     """
     Execute a single cached generation step for one new token.
@@ -238,7 +236,6 @@ def _cached_generation_step(x, attention, cache_obj, layer_idx):
     return attention.out_proj.forward(concat_output)
 
 
-# %% ../../notebook/memoization.ipynb #970bd40d-cf60-4830-8eb6-75eef229b3b7
 def _create_cache_storage(model):
     """
     Validate model architecture and create a KVCache sized for it.
@@ -315,7 +312,6 @@ def _cached_attention_forward(block, x, cache_obj, layer_idx, original_forward):
     return _cached_generation_step(x, block.attention, cache_obj, layer_idx)
 
 
-# %% ../../notebook/memoization.ipynb #6ab93088-7bf3-431a-8a5b-fe4b563ce1d6
 def enable_kv_cache(model):
     """
     Enable KV caching for a transformer model WITHOUT modifying Module 12/13 code.
